@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palette Pilot</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Accessible color system</p>
+        <h1>Color Palette Generator</h1>
+        <p class="intro">
+          Create palettes, check contrast, and export ready-to-use color values for design and development.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p>Live accessibility feedback</p>
+        <strong id="hero-status">Ready to generate</strong>
+      </div>
+    </section>
+
+    <section class="panel controls-panel" aria-label="Palette controls">
+      <div class="control-group">
+        <label for="baseColor">Base color</label>
+        <div class="inline-control">
+          <input type="color" id="baseColor" value="#1f6feb" aria-label="Choose base color" />
+          <input type="text" id="baseColorText" value="#1f6feb" aria-label="Base color hex value" maxlength="7" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="paletteMode">Palette mode</label>
+        <select id="paletteMode">
+          <option value="complementary">Complementary</option>
+          <option value="analogous">Analogous</option>
+          <option value="triadic" selected>Triadic</option>
+          <option value="monochromatic">Monochromatic</option>
+        </select>
+      </div>
+
+      <div class="control-group action-row">
+        <button id="generateBtn" class="primary-btn">Generate palette</button>
+        <button id="randomBtn" class="secondary-btn">Randomize</button>
+      </div>
+
+      <div class="control-group presets-group">
+        <label>Quick presets</label>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-preset="ocean">Ocean</button>
+          <button type="button" class="preset-btn" data-preset="sunset">Sunset</button>
+          <button type="button" class="preset-btn" data-preset="forest">Forest</button>
+          <button type="button" class="preset-btn" data-preset="plum">Plum</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>Live preview</h2>
+            <p>Switch between light and dark UI modes to see how the palette behaves in a real interface.</p>
+          </div>
+        </div>
+
+        <div class="preview-toolbar" role="tablist" aria-label="Preview theme selector">
+          <button class="preview-theme-btn active" data-theme="light" type="button" aria-selected="true">Light preview</button>
+          <button class="preview-theme-btn" data-theme="dark" type="button" aria-selected="false">Dark preview</button>
+        </div>
+
+        <article id="livePreview" class="live-preview light">
+          <span id="previewKicker" class="preview-kicker">Design preview</span>
+          <h3 id="previewHeading">Accessible interfaces feel faster.</h3>
+          <p id="previewCopy">
+            This sample text changes with the palette so you can judge readability and visual balance in context.
+          </p>
+          <div class="preview-actions">
+            <button id="previewActionBtn" type="button">Primary action</button>
+            <button id="previewGhostBtn" type="button" class="preview-ghost-btn">Secondary action</button>
+          </div>
+        </article>
+      </section>
+
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Generated palette</h2>
+        <p>Click any swatch to inspect it as foreground or background.</p>
+      </div>
+      <div id="paletteGrid" class="palette-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="grid-two">
+      <section class="panel">
+        <div class="section-head">
+          <h2>Contrast checker</h2>
+          <p>Test any two palette colors against each other.</p>
+        </div>
+
+        <div class="checker-controls">
+          <div class="control-group">
+            <label for="foregroundColor">Foreground</label>
+            <select id="foregroundColor"></select>
+          </div>
+          <div class="control-group">
+            <label for="backgroundColor">Background</label>
+            <select id="backgroundColor"></select>
+          </div>
+        </div>
+
+        <div id="contrastCard" class="contrast-card">
+          <div class="contrast-preview" id="contrastPreview">
+            <span id="previewText">Aa</span>
+          </div>
+          <div class="contrast-details">
+            <p id="contrastRatio">Contrast ratio: 0.00</p>
+            <p id="contrastRating">Rating: -</p>
+            <p id="contrastHint">Pick two palette colors to see if they work together.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Accessibility warnings</h2>
+          <p>Warnings update automatically when the palette changes.</p>
+        </div>
+        <ul id="warningList" class="warning-list"></ul>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-head export-head">
+        <div>
+          <h2>Export options</h2>
+          <p>Copy palette data in a format you can use immediately.</p>
+        </div>
+        <button id="copyBtn" class="secondary-btn">Copy export</button>
+      </div>
+
+      <div class="export-tabs" role="tablist" aria-label="Export format selector">
+        <button class="tab-btn active" data-format="css" role="tab" aria-selected="true">CSS</button>
+        <button class="tab-btn" data-format="json" role="tab" aria-selected="false">JSON</button>
+        <button class="tab-btn" data-format="text" role="tab" aria-selected="false">Text</button>
+      </div>
+
+      <pre id="exportOutput" class="export-output" aria-live="polite"></pre>
+    </section>
+
+    <section class="panel saved-panel">
+      <div class="section-head saved-head">
+        <div>
+          <h2>Saved palettes</h2>
+          <p>Keep useful palettes in your browser so you can come back to them later.</p>
+        </div>
+        <button id="savePaletteBtn" class="secondary-btn" type="button">Save current palette</button>
+      </div>
+
+      <div id="savedPalettesList" class="saved-palettes-list" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
