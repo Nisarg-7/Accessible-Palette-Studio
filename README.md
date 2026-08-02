@@ -86,8 +86,8 @@ During the demo, you can test the project in this order:
 
 ## Submission Links
 
-- **Deployed URL:** coming soon
-- **Git Repository URL:** coming soon
+- **Deployed URL:** https://nisarg-7.github.io/Accessible-Palette-Studio/
+- **Git Repository URL:** https://github.com/Nisarg-7/Accessible-Palette-Studio
 
 ## One-Line Project Summary
 
