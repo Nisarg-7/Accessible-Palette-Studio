@@ -86,8 +86,8 @@ During the demo, you can test the project in this order:
 
 ## Submission Links
 
-- **Deployed URL:** Add your live deployment link here
-- **Git Repository URL:** Add your public repository link here
+- **Deployed URL:** coming soon
+- **Git Repository URL:** coming soon
 
 ## One-Line Project Summary
 
